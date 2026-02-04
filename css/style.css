@@ -1,0 +1,336 @@
+/* Kadim Eller - Premium Styles */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;500&display=swap');
+
+/* --- PRELOADER --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #050505;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: #d4af37;
+    /* Gold */
+    letter-spacing: 0.3em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: pulseTitle 2s ease-in-out infinite;
+}
+
+.loader-line {
+    width: 0;
+    height: 2px;
+    background: #d4af37;
+    margin: 0 auto;
+    animation: expandLine 2s ease-in-out infinite;
+}
+
+@keyframes pulseTitle {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes expandLine {
+    0% {
+        width: 0;
+        opacity: 0;
+    }
+
+    50% {
+        width: 100px;
+        opacity: 1;
+    }
+
+    100% {
+        width: 0;
+        opacity: 0;
+    }
+}
+
+:root {
+    --transition-speed: 1.5s;
+    --overlay-color: rgba(0, 0, 0, 0.4);
+    --gold: #d4af37;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    background-color: #111;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    /* Full screen immobility */
+}
+
+/* --- THE LIVING GRID --- */
+#mosaic-container {
+    display: grid;
+    /* Columns set by JS */
+    grid-auto-rows: minmax(150px, auto);
+    grid-auto-flow: dense;
+    /* The Magic: Packs items tightly */
+    gap: 0;
+    /* Zero Gap Rule */
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.grid-cell {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: opacity var(--transition-speed) ease, transform 0.5s ease;
+    opacity: 0;
+    /* Starts hidden, JS fades in */
+    animation: fadeIn 2s forwards;
+    /* Premium Filter */
+    filter: brightness(0.7) sepia(0.2);
+    /* Safari Performance Fixes */
+    transform: translate3d(0, 0, 0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    will-change: transform, filter;
+}
+
+.grid-cell:hover {
+    filter: brightness(1) sepia(0);
+    transform: scale(1.05) translate3d(0, 0, 0);
+    /* Maintain hardware acceleration */
+    /* Subtle pop */
+    z-index: 10;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Shapes managed by JS */
+.wide {
+    grid-column: span 2;
+}
+
+.tall {
+    grid-row: span 2;
+}
+
+.big {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* --- HERO OVERLAY --- */
+#hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translate3d(0, 0, 0);
+    /* Force GPU */
+    z-index: 20;
+    /* Safari Glass Fix */
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    text-align: center;
+    /* Glassmorphism Premium Card */
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    padding: 2.5rem;
+    /* Reduced from 4rem */
+    border-radius: 20px;
+    width: fit-content;
+    /* Shrink to fit content */
+    max-width: 90%;
+    /* Safety margin on mobile */
+}
+
+h1.brand-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    /* text-shadow removed for cleaner look on glass */
+    line-height: 1.4;
+}
+
+p.tagline {
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.hero-subtext {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: #f0f0f0;
+    letter-spacing: 0.2em;
+    margin-bottom: 2.5rem;
+    margin-top: 3rem;
+    /* Push down as requested */
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.cta-button {
+    display: block;
+    /* Full width on all screens */
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1rem 0;
+    /* Vertical padding only, horiz handled by width */
+    text-align: center;
+    font-size: 1rem;
+    color: #d4af37;
+    background: rgba(0, 0, 0, 0.5);
+    /* Semi-transparent */
+    border: 1px solid #d4af37;
+    border-radius: 20px;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    /* Restored Font */
+    letter-spacing: 2px;
+    /* Performance Optimized Transition */
+    transition: background-color 0.4s ease, color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    text-transform: uppercase;
+    animation: border-shift 8s infinite alternate;
+    /* Slow premium color shift */
+    transform: translate3d(0, 0, 0);
+    will-change: transform, box-shadow, color, background-color;
+}
+
+@keyframes border-shift {
+    0% {
+        border-color: #d4af37;
+        /* Gold */
+        color: #d4af37;
+        box-shadow: 0 0 5px rgba(212, 175, 55, 0.2);
+    }
+
+    33% {
+        border-color: #e5e4e2;
+        /* Platinum/Silver */
+        color: #e5e4e2;
+        box-shadow: 0 0 5px rgba(229, 228, 226, 0.2);
+    }
+
+    66% {
+        border-color: #cd7f32;
+        /* Bronze */
+        color: #cd7f32;
+        box-shadow: 0 0 5px rgba(205, 127, 50, 0.2);
+    }
+
+    100% {
+        border-color: #d4af37;
+        /* Back to Gold */
+        color: #d4af37;
+        box-shadow: 0 0 5px rgba(212, 175, 55, 0.2);
+    }
+}
+
+.cta-button:hover {
+    background: #d4af37;
+    color: #1a1a1a !important;
+    /* Force dark text for contrast against gold */
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+    transform: translateY(-2px);
+    text-shadow: none;
+    /* Clean text for readability */
+    border-color: #d4af37 !important;
+    /* Keep border consistent on hover */
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    h1.brand-title {
+        font-size: 1.5rem;
+        /* Slightly smaller for better fit */
+        margin-bottom: 1.5rem;
+    }
+
+    /* Mobile specific layout fixes */
+    #hero-content {
+        width: 90%;
+        /* Force width on mobile */
+        max-width: none;
+        padding: 1.5rem;
+        /* Less padding to give text space */
+    }
+
+    p.tagline {
+        font-size: 0.95rem;
+        /* Optimize readability */
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-subtext {
+        font-size: 0.8rem;
+        margin-bottom: 2rem;
+        margin-top: 1.5rem;
+        /* Tighter spacing */
+    }
+
+    .cta-button {
+        padding: 0.8rem 2rem;
+        /* Compact button */
+        font-size: 0.9rem;
+        width: 100%;
+        /* Full width button looks better on mobile card */
+        box-sizing: border-box;
+    }
+
+    .grid-cell {
+        min-height: 20vh;
+    }
+
+    /* Mobile cells are taller usually */
+}
